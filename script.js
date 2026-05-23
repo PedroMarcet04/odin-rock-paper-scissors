@@ -1,18 +1,33 @@
 function getComputerChoice() {
-    const choice = Math.floor(Math.random() * 3);
-    let ans;
+    let choice = Math.floor(Math.random() * 3)
     switch (choice) {
         case 0:
-            ans = "rock";
-            break;
+            choice = "rock"
+            break
         case 1:
-            ans = "paper";
-            break;
+            choice = "paper"
+            break
         case 2:
-            ans = "scissor";
-            break;
+            choice = "scissor"
+            break
     }
-    return ans;
+    return choice
 }
 
-console.log(getComputerChoice())
+function getHumanChoice() {
+    let choice = prompt("Choose (R/P/S):").toUpperCase()
+    switch (choice) {
+        case "R":
+            choice = "rock"
+            break
+        case "P":
+            choice = "paper"
+            break
+        case "S":
+            choice = "scissor"
+            break
+    }
+    return choice
+}
+
+console.log(getHumanChoice())
