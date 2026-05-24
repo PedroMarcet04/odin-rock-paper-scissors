@@ -4,24 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
     <h1>Rocks, Papers, and some Scissors</h1>
     <div>
-        <div>
+        <div id="playerScore">
             <p>Your score:</p>
             <p></p>
         </div>
-        <div>
+        <div id="computerScore">
             <p>Computer score:</p>
             <p></p>
         </div>
     </div>
     <div>
-        <button>ROCK</button>
-        <button>PAPER</button>
-        <button>SCISSORS</button>
+        <button id="rock">ROCK</button>
+        <button id="paper">PAPER</button>
+        <button id="scissors">SCISSORS</button>
     </div>
+    <p id="announcements"></p>
 </body>
 </html>
