@@ -1,3 +1,8 @@
+
+const announcement = document.querySelector("#announcements")
+const pScore = document.querySelector("#player-score > .score")
+const cScore = document.querySelector("#computer-score > .score")
+
 function getComputerChoice() {
     let choice = Math.floor(Math.random() * 3)
     switch (choice) {
@@ -15,6 +20,7 @@ function getComputerChoice() {
 }
 
 function playRound(playerChoice, computerChoice) {
+    announcement.textContent = `Player choice: ${playerChoice}, Computer choice: ${computerChoice}`
     let result // -1 for computer win, 1 for human win, 0 for tie
     if (computerChoice == playerChoice) {
         result = 0
@@ -39,19 +45,31 @@ function playRound(playerChoice, computerChoice) {
 let computerScore = 0
 let playerScore = 0
 
+let done = false;
+
 const buttonPress = function(button) {
+    if (done) return;
     const result = playRound(button.id, getComputerChoice());
     switch (result) {
         case 1:
-            playerScore++
+            playerScore++;
+            pScore.textContent = playerScore;
+            if (playerScore >= 5) {
+                announcement.textContent = "Player wins!";
+                done = true;
+            }
             break
         case -1:
-            computerScore++
+            computerScore++;
+            cScore.textContent = computerScore;
+            if (computerScore >= 5) {
+                announcement.textContent = "Computer wins!";
+                done = true;
+            }
             break
         default:
             break
     }
-    console.log(`p=${playerScore},c=${computerScore}`)
 }
 
 
